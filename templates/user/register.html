@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Zomato Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #fff0f0, #ffe5e5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .register-box {
+            max-width: 600px;
+            margin: 60px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #e63946;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 10px 0;
+            vertical-align: top;
+        }
+
+        td:first-child {
+            width: 35%;
+            padding-right: 15px;
+        }
+
+        input.form-control {
+            border-radius: 8px;
+        }
+
+        .btn-danger {
+            background-color: #e63946;
+            border-color: #e63946;
+            font-weight: 500;
+        }
+
+        .btn-danger:hover {
+            background-color: #d62839;
+        }
+
+        .form-error {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 4px;
+        }
+
+        .footer-text {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        a {
+            color: #e63946;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-box">
+        <h2 class="text-center">Create Your Account</h2>
+
+        <form method="POST" novalidate>
+            {% csrf_token %}
+            <table>
+                {% for field in form %}
+                <tr>
+                    <td><label class="form-label">{{ field.label }}</label></td>
+                    <td>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="form-error">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-danger btn-lg">Register</button>
+            </div>
+        </form>
+
+        <div class="mt-4 text-center footer-text">
+            Already have an account? <a href="{% url 'login' %}">Login here</a>
+        </div>
+    </div>
+</body>
+</html>
